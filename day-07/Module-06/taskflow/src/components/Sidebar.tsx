@@ -44,7 +44,7 @@ export default function Sidebar({
     </NavLink>
   </li>
 ))}
-          
+
         </ul>
       </aside>
     </>

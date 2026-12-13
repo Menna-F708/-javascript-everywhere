@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "check": "tsc --noEmit -p day-06/tsconfig.json",
+    "server": "json-server --watch db.json --port 3001"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "json-server": "^0.17.4",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}
