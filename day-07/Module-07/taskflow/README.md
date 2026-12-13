@@ -3,12 +3,9 @@
 I ran Lighthouse on the deployed site (Chrome DevTools → Lighthouse, Mobile).
 
 | Category | Before | After |
-|---|---|---|
-| Performance | __ | __ |
-| Accessibility | __ | __ |
-| Best Practices | __ | __ |
-| SEO | __ | __ |
-
+ 
+| Accessibility | 77 | 96 |
+ 
 ![Lighthouse final score](docs/lighthouse-accessibility.png)
 
 ### Accessibility fixes
