@@ -6,7 +6,7 @@ I ran Lighthouse on the deployed site (Chrome DevTools → Lighthouse, Mobile).
  
 | Accessibility | 77 | 96 |
  
-![Lighthouse final score](docs/lighthouse-accessibility.png)
+![Lighthouse final score](day-07/Module-08/taskflow/src/docs/lighthouse-accessibility.png)
 
 ### Accessibility fixes
 
