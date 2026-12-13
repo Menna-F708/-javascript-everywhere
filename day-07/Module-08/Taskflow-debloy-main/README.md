@@ -2,7 +2,7 @@
 
 A calm task manager. Organize tasks into projects, track your progress, and keep everything in sync with a small Node API.
 
-![Taskflow dashboard](../Taskflow-debloy-main/docs/lighthouse-accessibility.png)
+![Taskflow dashboard](../Taskflow-debloy-main/docs/image.png)
 
 **Live app:** https://taskflow-debloy-5cml.vercel.app/
 **Live API:** https://taskflow-debloy.vercel.app/health
