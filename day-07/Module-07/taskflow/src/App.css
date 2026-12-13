@@ -2238,3 +2238,194 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+.task-list .empty-results {
+  grid-column: 1 / -1;       
+  display: flex;
+  justify-content: center;   
+  align-items: center;      
+   padding: 24px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* =====================================================
+   Accessibility fixes (Lighthouse): حطيها في آخر App.css
+   كل لون هنا اتحسب له contrast ratio (المطلوب 4.5:1 للنص العادي)
+   ===================================================== */
+
+/* ---------- ألوان الأساس ---------- */
+:root {
+  --ink-soft: #66657f; /* كان #8a88a3 (3.4:1) → دلوقتي 5.6:1 على الأبيض */
+  --primary: #6558c7; /* كان #7c70d4 (4.1:1 مع النص الأبيض) → دلوقتي 5.6:1 */
+}
+
+/* ---------- ألوان حالات التاسك ---------- */
+.cardTask.todo,
+.detail-card.todo {
+  --accent: #9a5530;
+}
+
+.cardTask.doing,
+.detail-card.doing {
+  --accent: #3b628f;
+}
+
+.cardTask.done,
+.detail-card.done {
+  --accent: #2f7556;
+}
+
+.segment-btn.todo,
+.choice.todo input:checked + label {
+  color: #9a5530;
+}
+
+.segment-btn.doing,
+.choice.doing input:checked + label {
+  color: #3b628f;
+}
+
+.segment-btn.done,
+.choice.done input:checked + label {
+  color: #2f7556;
+}
+
+/* hover: خلفية أغمق عشان النص الأبيض يفضل واضح */
+.segment-btn.todo:hover {
+  background: #a8643c;
+  border-color: #a8643c;
+}
+
+.segment-btn.doing:hover {
+  background: #4a72aa;
+  border-color: #4a72aa;
+}
+
+.segment-btn.done:hover {
+  background: #2f7556;
+  border-color: #2f7556;
+}
+
+/* ---------- بادجات وأزرار وتحذيرات ---------- */
+.badge-warning {
+  color: #865015;
+}
+
+.badge-danger {
+  color: #a23a48;
+}
+
+.delete-btn,
+.logout-btn {
+  color: #a23a48;
+}
+
+.due.late,
+.info-value.late {
+  color: #b04f45;
+}
+
+.counter {
+  color: #6b6b6b;
+}
+
+.counter.danger,
+.field [role="alert"],
+.clear-filters-btn {
+  color: #c43333;
+}
+
+.progress-info {
+  color: #526071;
+}
+
+.input::placeholder {
+  color: var(--ink-soft);
+}
+
+.undo-icon {
+  color: #15803d;
+}
+
+.undo-confirm {
+  background: #3b70ad;
+}
+
+.undo-confirm:hover {
+  background: #2f5d94;
+}
+
+/* ---------- حجم الهدف (أزرار صغيرة) ---------- */
+.undo-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+/* ---------- Focus واضح للكيبورد ---------- */
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+
+/* =====================================================
+   Lighthouse extra: حطيها في آخر App.css (بعد App.a11y.css)
+   ===================================================== */
+
+/* ---------- Contrast: آخر عنصرين ---------- */
+/* كان opacity: 0.8 وده بيفتّح اللون ويوطّي الـ contrast */
+.due.none {
+  opacity: 1;
+}
+
+/* كان #7c70d4 ثابت، والنص الأبيض عليه 4.1:1 بس */
+.greeting .circle-avatar {
+  background-color: var(--primary);
+}
+
+/* ---------- Animations من غير width/background-position ---------- */
+/* الـ width transition بتتحسب non-composited animation */
+.progress-fill {
+  transition: none;
+}
+
+/* الـ shimmer بقى بيتحرك بـ transform (GPU) بدل background-position */
+.sidebar .skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #f1effa;
+  animation: none;
+}
+
+.sidebar .skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.75),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer-move 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer-move {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .skeleton::after {
+    animation: none;
+  }
+}

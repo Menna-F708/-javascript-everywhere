@@ -4,7 +4,7 @@ import Section from "./Section";
 import Badge from "./Badge";
 
 import type { Status, Task, SortOption, StatusFilter } from "../types/type";
-
+import TaskFilters from "./TaskFilters";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import countBy from "../utils/countBy";
 import countDueThisWeek from "../data/countDueThisWeek";
@@ -16,7 +16,7 @@ type TaskListProps = {
   onSearchChange: (value: string) => void;
   statusFilter: StatusFilter;
   onStatusChange: (value: StatusFilter) => void;
-  hideSummary?: boolean; // في صفحة المشروع الـ header بيعرض الأرقام
+  hideSummary?: boolean;
 };
 
 export default function TaskList({
@@ -180,30 +180,12 @@ export default function TaskList({
         </>
       )}
 
-      <div className="task-filters">
-        <select
-          className="status-select"
-          value={statusFilter}
-          onChange={(e) => onStatusChange(e.target.value as StatusFilter)}
-          aria-label="Filter tasks by status"
-        >
-          <option value="all">All statuses</option>
-          <option value="todo">To do</option>
-          <option value="doing">In progress</option>
-          <option value="done">Done</option>
-        </select>
-
-        <select
-          className="sort-select"
-          value={sortMode}
-          onChange={(e) => setSortMode(e.target.value as SortOption)}
-          aria-label="Sort tasks"
-        >
-          <option value="default">Default</option>
-          <option value="title">Title (A–Z)</option>
-          <option value="dueDate">Due date</option>
-        </select>
-      </div>
+      <TaskFilters
+        statusFilter={statusFilter}
+        onStatusChange={onStatusChange}
+        sortMode={sortMode}
+        onSortChange={setSortMode}
+      />
 
       {lastDeletedTask && (
         <div className="undo-overlay">
@@ -229,7 +211,7 @@ export default function TaskList({
                 className="undo-cancel"
                 onClick={() => setLastDeletedTask(null)}
               >
-                Cancel
+                Delete
               </button>
 
               <button className="undo-confirm" onClick={handleUndo}>

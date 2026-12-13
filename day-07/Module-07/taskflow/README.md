@@ -1,75 +1,29 @@
-# React + TypeScript + Vite
+ ## Lighthouse audit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+I ran Lighthouse on the deployed site (Chrome DevTools → Lighthouse, Mobile).
 
-Currently, two official plugins are available:
+| Category | Before | After |
+|---|---|---|
+| Performance | __ | __ |
+| Accessibility | __ | __ |
+| Best Practices | __ | __ |
+| SEO | __ | __ |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Lighthouse final score](docs/lighthouse-accessibility.png)
 
-## React Compiler
+### Accessibility fixes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Color contrast:** darkened the soft gray text (`--ink-soft`) and the primary purple (`--primary`) so text reaches at least a 4.5:1 ratio. The avatar and primary buttons use the new purple.
+- **Status colors:** darker text for the To Do / In Progress / Done buttons, form choices and the details page.
+- **Badges and warnings:** darker colors for priority badges, delete and log out buttons, late due dates, error messages and the character counter.
+- **No due date text:** removed the `opacity` that was making the text too light.
+- **Search input:** added an accessible name with `aria-label`.
+- **Small targets:** made the close button of the undo dialog bigger.
+- **Keyboard focus:** added a visible focus outline for links.
 
-## Expanding the ESLint configuration
+### Performance and SEO fixes
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- **Fonts:** replaced the Google Fonts `@import` with the self-hosted `@fontsource/plus-jakarta-sans`. This removes a render-blocking request and a third-party origin.
+- **Code splitting:** the details, login and profile pages load with `React.lazy`, so the first bundle is smaller.
+- **Animations:** the progress bar no longer animates `width` and the skeleton shimmer uses `transform`, so no animation runs on the main thread.
+- **SEO:** added a `<meta name="description">` and a valid `public/robots.txt`.
