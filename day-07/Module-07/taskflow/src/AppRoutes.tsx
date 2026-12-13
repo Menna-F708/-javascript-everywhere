@@ -19,6 +19,7 @@ export default function AppRoutes() {
             <Suspense fallback={<p className="page-loading">Loading…</p>}>
               <Routes>
                 <Route path="/" element={<App />} />
+                <Route path="/dashboard" element={<App />} />
                 <Route path="/projects/:projectId" element={<App />} />
                 <Route
                   path="/projects/:projectId/tasks/:taskId"
