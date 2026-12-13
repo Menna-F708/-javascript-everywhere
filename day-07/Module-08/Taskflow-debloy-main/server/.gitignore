@@ -1,0 +1,3 @@
+node_modules
+# Working copy of the data (created from db.seed.json on first start)
+db.json

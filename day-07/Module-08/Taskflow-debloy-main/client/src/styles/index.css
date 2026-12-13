@@ -1,0 +1,37 @@
+/*
+  Global stylesheet entry. The ORDER of these imports matters: later files win
+  when two rules have the same specificity, so keep this order when adding files.
+*/
+
+/* Foundations */
+@import "./tokens.css";
+@import "./base.css";
+
+/* Layout (app shell) */
+@import "./layout/app.css";
+@import "./layout/header.css";
+@import "./layout/sidebar.css";
+@import "./layout/footer.css";
+@import "./layout/page-shell.css";
+
+/* Shared UI */
+@import "./ui/section.css";
+@import "./ui/badge.css";
+@import "./ui/button.css";
+@import "./ui/progress-bar.css";
+@import "./ui/empty-state.css";
+@import "./ui/error-message.css";
+
+/* Tasks feature */
+@import "./tasks/toolbar.css";
+@import "./tasks/task-stats.css";
+@import "./tasks/task-filters.css";
+@import "./tasks/task-list.css";
+@import "./tasks/task-card.css";
+@import "./tasks/task-form.css";
+@import "./tasks/undo-dialog.css";
+
+/* Pages */
+@import "./pages/task-details.css";
+@import "./pages/auth.css";
+@import "./pages/profile.css";

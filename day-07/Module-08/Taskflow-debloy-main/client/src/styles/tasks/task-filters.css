@@ -1,0 +1,52 @@
+/* tasks/task-filters */
+
+.task-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.status-select,
+.sort-select {
+  height: 44px;
+  padding: 0 40px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c70d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.status-select:hover,
+.sort-select:hover {
+  border-color: #cfc9f0;
+}
+
+.status-select:focus,
+.sort-select:focus {
+  border-color: #cfc9f0;
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+@media (max-width: 600px) {
+  .status-select,
+  .sort-select {
+    font-size: 16px;
+  }
+
+  .task-filters select {
+    flex: 1;
+    min-width: 0;
+  }
+}

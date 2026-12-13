@@ -1,0 +1,27 @@
+/* pages/auth */
+
+.auth-card {
+  width: min(420px, 100%);
+}
+
+.auth-sub {
+  margin-top: -10px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px 22px;
+}
+
+.auth-back {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.auth-back:hover {
+  color: var(--primary-ink);
+}
