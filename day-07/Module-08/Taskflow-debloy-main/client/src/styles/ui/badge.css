@@ -1,0 +1,38 @@
+/* ui/badge */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badge-neutral {
+  background: #ece9fa;
+  color: #4a3f9a;
+}
+
+.badge-warning {
+  background: #fff6e8;
+  color: #a66a27;
+}
+
+.badge-danger {
+  background: #fff0f1;
+  color: #b94b58;
+}
+
+.badge-warning {
+  color: #865015;
+}
+
+.badge-danger {
+  color: #a23a48;
+}

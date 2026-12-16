@@ -1,0 +1,88 @@
+/* ui/empty-state */
+
+.empty {
+  max-width: 1240px;
+  padding: 56px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px dashed #ddd9ef;
+  border-radius: 28px;
+}
+
+.page .empty {
+  width: min(560px, 100%);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid #efedf7;
+  box-shadow: 0 30px 60px -40px rgba(92, 80, 160, 0.4);
+}
+
+.empty-art {
+  width: min(200px, 60%);
+  height: auto;
+  margin-bottom: 20px;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.empty h2 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.empty p {
+  max-width: 320px;
+  margin-bottom: 24px;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.empty-btn {
+  height: 48px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -14px rgba(124, 112, 212, 0.8);
+}
+
+.empty-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+@media (max-width: 600px) {
+  .empty {
+    padding: 40px 18px 44px;
+    border-radius: 24px;
+  }
+
+  .empty h2 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-art {
+    animation: none;
+  }
+}

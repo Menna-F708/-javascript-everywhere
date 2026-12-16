@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "status": "todo",
+    "title": "Learn Node.js"
+  },
+  {
+    "id": 2,
+    "status": "in-progress",
+    "title": "Practice JavaScript"
+  },
+  {
+    "id": 3,
+    "status": "done",
+    "title": "Finish Problem 3"
+  },
+  {
+    "id": 4,
+    "status": "todo",
+    "title": "Build CLI application"
+  },
+  {
+    "id": 5,
+    "status": "done",
+    "title": "Understand File System"
+  },
+  {
+    "id": 6,
+    "status": "todo",
+    "title": "! Pay rent"
+  }
+]

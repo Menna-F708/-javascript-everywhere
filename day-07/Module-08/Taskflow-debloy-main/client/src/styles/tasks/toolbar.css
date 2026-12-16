@@ -1,0 +1,121 @@
+/* tasks/toolbar */
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 28px;
+  max-width: 1240px;
+}
+
+.search {
+  flex: 1;
+  height: 50px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink-soft);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search:focus-within {
+  border-color: #cfc9f0;
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.search svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.add-btn {
+  height: 50px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -14px rgba(124, 112, 212, 0.8);
+}
+
+.add-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+@media (min-width: 1440px) {
+  .toolbar {
+    max-width: 1360px;
+  }
+}
+
+@media (min-width: 1900px) {
+  .toolbar {
+    max-width: 1520px;
+  }
+}
+
+@media (max-width: 860px) {
+  .toolbar {
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .add-btn {
+    width: 50px;
+    padding: 0;
+  }
+
+  .add-btn span {
+    display: none;
+  }
+
+  .search input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .toolbar {
+    gap: 8px;
+  }
+
+  .search {
+    height: 46px;
+    padding: 0 14px;
+  }
+
+  .add-btn {
+    width: 46px;
+    height: 46px;
+  }
+}

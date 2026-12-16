@@ -1,0 +1,40 @@
+/* pages/profile */
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b7adee, #86b6e8);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 14px 22px;
+  border: 1px solid #f8d9dc;
+  background: #fff0f1;
+  color: #b94b58;
+  transition: background 0.2s, color 0.2s;
+}
+
+.logout-btn:hover {
+  background: #b94b58;
+  border-color: #b94b58;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .profile-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 30px;
+  }
+}
+
+.logout-btn {
+  color: #a23a48;
+}

@@ -1,0 +1,379 @@
+/* tasks/task-card */
+
+.cardTask {
+  --accent: var(--primary);
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid #efedf7;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 14px 34px -26px rgba(92, 80, 160, 0.35);
+  container-type: inline-size;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cardTask.todo {
+  --accent: #c9855d;
+}
+
+.cardTask.doing {
+  --accent: #5f87c2;
+}
+
+.cardTask.done {
+  --accent: #4f9a78;
+}
+
+@media (hover: hover) {
+  .cardTask:hover {
+    border-color: #e3e0f3;
+    box-shadow: 0 20px 40px -26px rgba(92, 80, 160, 0.45);
+  }
+
+  .cardTask:hover .arrow {
+    transform: translateX(3px);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent);
+  transition: background 0.25s;
+}
+
+.head h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color 0.25s;
+}
+
+.cardTask.done .head h3 {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: #cbc8df;
+}
+
+.cardTask p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.segment-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.segment-btn.todo {
+  background: #fdeee3;
+  color: #b8704a;
+  border-color: #f4d9c6;
+}
+
+.segment-btn.todo:hover {
+  background: #c9855d;
+  color: #fff;
+  border-color: #c9855d;
+}
+
+.segment-btn.doing {
+  background: #e6effc;
+  color: #4a72aa;
+  border-color: #cfdef5;
+}
+
+.segment-btn.doing:hover {
+  background: #5f87c2;
+  color: #fff;
+  border-color: #5f87c2;
+}
+
+.segment-btn.done {
+  background: #e3f5ec;
+  color: #3f8a68;
+  border-color: #c6e8d6;
+}
+
+.segment-btn.done:hover {
+  background: #4f9a78;
+  color: #fff;
+  border-color: #4f9a78;
+}
+
+.duplicate-btn,
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.duplicate-btn svg,
+.delete-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.duplicate-btn {
+  border: 1px solid #dcd6fa;
+  background: #ece9fa;
+  color: #4a3f9a;
+}
+
+.duplicate-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.delete-btn {
+  border: 1px solid #f8d9dc;
+  background: #fff0f1;
+  color: #b94b58;
+}
+
+.delete-btn:hover {
+  background: #b94b58;
+  border-color: #b94b58;
+  color: #fff;
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid #b94b58;
+  outline-offset: 3px;
+}
+
+@container (max-width: 400px) {
+  .duplicate-btn .btn-label,
+  .delete-btn .btn-label {
+    display: none;
+  }
+
+  .duplicate-btn,
+  .delete-btn {
+    width: 36px;
+    padding: 0;
+  }
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #f1eff8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.due {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.due svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.due.none {
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+.due.late {
+  color: #c1695f;
+}
+
+.details {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-ink);
+  cursor: pointer;
+}
+
+.arrow {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  transition: transform 0.25s ease;
+}
+
+.arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-btn .arrow {
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .back-btn:hover .arrow {
+    transform: translateX(-3px);
+  }
+}
+
+@media (max-width: 600px) {
+  .cardTask {
+    padding: 20px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .head {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cardTask {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .head h3 {
+    font-size: 16px;
+  }
+
+  .foot {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardTask,
+  .arrow {
+    transition: none;
+  }
+}
+
+.cardTask.todo {
+  --accent: #9a5530;
+}
+
+.cardTask.doing {
+  --accent: #3b628f;
+}
+
+.cardTask.done {
+  --accent: #2f7556;
+}
+
+.segment-btn.todo {
+  color: #9a5530;
+}
+
+.segment-btn.doing {
+  color: #3b628f;
+}
+
+.segment-btn.done {
+  color: #2f7556;
+}
+
+.segment-btn.todo:hover {
+  background: #a8643c;
+  border-color: #a8643c;
+}
+
+.segment-btn.doing:hover {
+  background: #4a72aa;
+  border-color: #4a72aa;
+}
+
+.segment-btn.done:hover {
+  background: #2f7556;
+  border-color: #2f7556;
+}
+
+.delete-btn {
+  color: #a23a48;
+}
+
+.due.late {
+  color: #b04f45;
+}
+
+.due.none {
+  opacity: 1;
+}

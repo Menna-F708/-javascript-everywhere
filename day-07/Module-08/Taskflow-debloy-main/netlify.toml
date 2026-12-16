@@ -1,0 +1,9 @@
+# Netlify settings (only needed if you host the front end on Netlify).
+# Deep links are handled by client/public/_redirects.
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

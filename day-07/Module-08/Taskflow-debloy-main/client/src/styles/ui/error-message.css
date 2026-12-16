@@ -1,0 +1,11 @@
+/* ui/error-message */
+
+.error-message {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #f0caca;
+  border-radius: 14px;
+  background: #fdf1f1;
+  color: #a82a2a;
+  font-size: 14px;
+}

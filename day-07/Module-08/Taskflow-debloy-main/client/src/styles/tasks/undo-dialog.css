@@ -1,0 +1,124 @@
+/* tasks/undo-dialog */
+
+.undo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.undo-modal {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 32px 26px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+  animation: modal-pop 0.25s ease;
+}
+
+.undo-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: #64748b;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.undo-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 25px;
+}
+
+.undo-modal h3 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 21px;
+}
+
+.undo-modal p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.undo-modal p strong {
+  color: #334155;
+}
+
+.undo-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.undo-actions button {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.undo-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.undo-cancel:hover {
+  background: #e2e8f0;
+}
+
+.undo-confirm {
+  background: #4f86c6;
+  color: #fff;
+}
+
+.undo-confirm:hover {
+  background: #3b70ad;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .undo-modal {
+    animation: none;
+  }
+}
+
+.undo-icon {
+  color: #15803d;
+}
+
+.undo-confirm {
+  background: #3b70ad;
+}
+
+.undo-confirm:hover {
+  background: #2f5d94;
+}
+
+.undo-close {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}

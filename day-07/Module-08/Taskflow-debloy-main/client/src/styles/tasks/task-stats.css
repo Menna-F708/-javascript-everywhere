@@ -1,0 +1,62 @@
+/* tasks/task-stats */
+
+.stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--surface);
+  border: 1px solid #efedf7;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.stat::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.stat strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stat.todo::before {
+  background: #e0a788;
+}
+
+.stat.doing::before {
+  background: #a6c1df;
+}
+
+.stat.done::before {
+  background: #4f9a78;
+}
+
+.stat.todo strong {
+  color: #b8704a;
+}
+
+.stat.doing strong {
+  color: #4a72aa;
+}
+
+.stat.done strong {
+  color: #3f8a68;
+}
+
+.stat.week::before {
+  background: #8f82e0;
+}

@@ -1,0 +1,75 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "Task Board",
+      "message": "No tasks yet. Start by creating your first task!"
+    },
+    {
+      "id": 2,
+      "name": "Finance Tracker",
+      "message": "No transactions yet. Start tracking your finances!"
+    },
+    {
+      "id": 3,
+      "name": "Country Explorer",
+      "message": "No countries found. Start exploring countries!"
+    },
+    {
+      "id": 4,
+      "name": "Design System",
+      "message": "Your design system is empty. Start adding your first component!"
+    }
+  ],
+  "tasks": [
+    {
+      "projectId": 1,
+      "title": "Finish Tasks",
+      "description": "Before last week",
+      "dueDate": "2026-12-21",
+      "status": "todo",
+      "id": 1
+    },
+    {
+      "projectId": 1,
+      "title": "Study JavaScript",
+      "description": "Async and Sync",
+      "dueDate": "2026-12-19",
+      "status": "done",
+      "id": 2
+    },
+    {
+      "projectId": 1,
+      "title": "Add search and filters",
+      "description": "Search by title and filter by status",
+      "dueDate": "2026-12-16",
+      "status": "doing",
+      "priority": "high",
+      "id": 3
+    },
+    {
+      "projectId": 2,
+      "title": "Sketch the monthly budget view",
+      "description": "Income, expenses and what is left",
+      "dueDate": "2026-12-18",
+      "status": "todo",
+      "priority": "low",
+      "id": 4
+    },
+    {
+      "projectId": 3,
+      "title": "Fetch countries from the API",
+      "description": "Show name, flag and population",
+      "status": "done",
+      "id": 5
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Menna",
+      "email": "menna@example.com",
+      "password": "123456"
+    }
+  ]
+}
